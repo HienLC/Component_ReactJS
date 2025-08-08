@@ -1,23 +1,24 @@
 import logo from './logo.svg';
 import './App.css';
+import React, { useState } from 'react';
+import ChildComponent from './ChildComponent';
 
 function App() {
+  const [count, setCount] = useState(0);
+  const [userName, setUserName] = useState("Gemini");
+
+  const handleIncrement = () => {
+    setCount(prevCount => prevCount + 1);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: 'center', marginTop: '50px' }}>
+      <h1>Component Cha</h1>
+      <p>Số đếm hiện tại trong component cha: <strong>{count}</strong></p>
+      <p>Tên người dùng trong component cha: <strong>{userName}</strong></p>
+      <button onClick={handleIncrement}>Tăng số đếm</button>
+      <hr />
+      <ChildComponent count={count} userName={userName} />
     </div>
   );
 }
