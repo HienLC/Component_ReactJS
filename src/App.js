@@ -5,7 +5,7 @@ import ChildComponent from './ChildComponent';
 
 function App() {
   const [count, setCount] = useState(0);
-  const [userName, setUserName] = useState("Gemini");
+  const [userName, setUserName] = useState("Lê Chí Hiển");
 
   const handleIncrement = () => {
     setCount(prevCount => prevCount + 1);
